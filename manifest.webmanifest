@@ -1,0 +1,14 @@
+{
+  "name": "Study Planner IO",
+  "short_name": "Study Planner",
+  "description": "A calm space to plan your study, focus, and make progress.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f8fd",
+  "theme_color": "#eaf4ff",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -35,7 +35,8 @@ const defaultSubjects=['Chemistry','Physics','Biology','Higher Math','Bangla','E
 let data=load(),editing=null,month=new Date(),timerSeconds=1500,timerInitial=1500,timerInterval=null,focusMode=25;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{tasks:[],subjects:defaultSubjects.map((name,i)=>({name,color:['#80aee8','#8bc9b5','#b19de8','#e6b47e','#e28f9c','#7ebfc7','#b1b7c7'][i]})),sessions:[],note:''}}catch{return{tasks:[],subjects:defaultSubjects.map(name=>({name,color:'#80aee8'})),sessions:[],note:''}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
-function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}\nfunction today(){return localISO(new Date())}
+function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function today(){return localISO(new Date())}
 function fmtDate(s){if(!s)return'';return new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
 function switchView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.getElementById('pageTitle').textContent=({home:'Overview',tasks:'Tasks',calendar:'Calendar',focus:'Focus',subjects:'Subjects',insights:'Insights'})[v];if(v==='calendar')renderCalendar();if(v==='tasks')renderTasks();if(v==='subjects')renderSubjects();if(v==='insights')renderInsights();window.scrollTo({top:0,behavior:'smooth'})}
